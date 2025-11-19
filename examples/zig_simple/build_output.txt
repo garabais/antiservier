@@ -1,0 +1,25 @@
+install
++- install zig_example
+   +- compile exe zig_example Debug native 1 errors
+src/main.zig:6:67: error: union 'builtin.CallingConvention' has no member named 'C'
+fn handle_root(req: ?*c.request_t, res: ?*c.response_t) callconv(.C) void {
+                                                                 ~^
+/usr/lib/zig/std/builtin.zig:167:31: note: union declared here
+pub const CallingConvention = union(enum(u8)) {
+                              ^~~~~
+referenced by:
+    main: src/main.zig:29:44
+    callMain [inlined]: /usr/lib/zig/std/start.zig:627:37
+    callMainWithArgs [inlined]: /usr/lib/zig/std/start.zig:587:20
+    main: /usr/lib/zig/std/start.zig:602:28
+    1 reference(s) hidden; use '-freference-trace=5' to see all references
+error: the following command failed with 1 compilation errors:
+/usr/bin/zig build-exe /home/garabais/Documents/Code/antitest/build/libweb.a -ODebug -I /home/garabais/Documents/Code/antitest/examples/zig_simple/../../include -Mroot=/home/garabais/Documents/Code/antitest/examples/zig_simple/src/main.zig -lc --cache-dir .zig-cache --global-cache-dir /home/garabais/.cache/zig --name zig_example --zig-lib-dir /usr/lib/zig/ --listen=-
+
+Build Summary: 0/3 steps succeeded; 1 failed
+install transitive failure
++- install zig_example transitive failure
+   +- compile exe zig_example Debug native 1 errors
+
+error: the following build command failed with exit code 1:
+.zig-cache/o/74ee970af2d523f024ec8bbaec2f0b75/build /usr/bin/zig /usr/lib/zig /home/garabais/Documents/Code/antitest/examples/zig_simple .zig-cache /home/garabais/.cache/zig --seed 0xf039ec -Za9bcf0714bea9d51
